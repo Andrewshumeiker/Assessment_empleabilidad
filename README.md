@@ -1,109 +1,203 @@
 # Riwi Empleabilidad API
 
-API REST para la gestión de procesos de selección y empleabilidad, desarrollada con **NestJS**, **TypeORM** y **PostgreSQL**. Incluye un frontend básico (Multi-page) para interactuar con los recursos.
+> **Assessment Técnico de Backend - Riwi**  
+> **Desarrollado por:** Andres Covaleda
 
-## 📋 Requisitos y Stack
+Este proyecto es una API RESTful robusta diseñada para gestionar procesos de selección y empleabilidad. Backend construido con **NestJS** y **PostgreSQL**, incluye un cliente Frontend básico para interactuar con todos los recursos del sistema.
 
-- **Node.js**: v18+
-- **Docker**: Para base de datos PostgreSQL
-- **NestJS**: Framework backend
-- **TypeORM**: ORM
-- **PostgreSQL**: Base de datos
+---
 
-## 🚀 Setup y Ejecución
+## Tabla de Contenidos
 
-### 1. Variables de Entorno
-Crea un archivo `.env` en la raíz (basado en `.env.example`):
+1. [Requisitos Previos](#requisitos-previos)
+2. [Instalación y Configuración](#instalación-y-configuración)
+3. [Base de Datos (Docker)](#base-de-datos-docker)
+4. [Ejecución del Proyecto](#ejecución-del-proyecto)
+5. [Datos de Prueba (Seed)](#datos-de-prueba-seed)
+6. [Uso de la Aplicación (Frontend)](#uso-de-la-aplicación-frontend)
+7. [Documentación API (Swagger)](#documentación-api-swagger)
+8. [Pruebas (Testing)](#pruebas-testing)
+9. [Estructura del Proyecto](#estructura-del-proyecto)
+10. [Solución de Problemas](#solución-de-problemas)
+
+---
+
+## Requisitos Previos
+
+Antes de comenzar, asegúrate de tener instalado lo siguiente en tu sistema:
+
+*   **Node.js** (Versión 18 o superior): [Descargar aquí](https://nodejs.org/)
+*   **Docker Desktop** (Opcional, pero recomendado para la Base de Datos): [Descargar aquí](https://www.docker.com/products/docker-desktop/)
+*   **Git**: Para clonar el repositorio.
+
+---
+
+## Instalación y Configuración
+
+Sigue estos pasos para configurar el proyecto localmente:
+
+### 1. Clonar el repositorio
 ```bash
+git clone https://github.com/Andrewshumeiker/Assessment_empleabilidad.git
+cd riwi-empleabilidad-api
+```
+
+### 2. Instalar dependencias
+Instala todas las librerías necesarias ejecutando:
+```bash
+npm install
+```
+
+### 3. Configurar Variables de Entorno
+Crea un archivo llamado `.env` en la carpeta raíz del proyecto y copia el siguiente contenido (puedes basarte en `.env.example`):
+
+```ini
+# Configuración de Base de Datos
 DB_HOST=localhost
 DB_PORT=5434
 DB_USER=postgres
 DB_PASS=postgres
 DB_NAME=riwi_db
-JWT_SECRET=superSecretKeyTarget
+
+# Seguridad
+JWT_SECRET=superSecretKeyTarget # Cambia esto por una clave segura en producción
+API_KEY=super-secret-api-key    # Clave para proteger endpoints sensibles
+
+# Servidor
 PORT=3000
 ```
-> **Nota**: `DB_HOST` debe ser `localhost` si corres la app localmente y la DB en Docker. Si usas Docker Compose para todo, usa `postgres` como host.
+> **Nota:** El puerto `5434` se usa para evitar conflictos con instalaciones locales de Postgres que usualmente ocupan el `5432`.
 
-### 2. Levantar Base de Datos
+---
+
+## Base de Datos (Docker)
+
+La forma más rápida de tener la base de datos lista es usando Docker. El proyecto incluye un archivo `docker-compose.yml` preconfigurado.
+
+1.  Asegúrate de que Docker esté corriendo.
+2.  Ejecuta el siguiente comando en la terminal:
+
 ```bash
 docker compose up -d
 ```
 
-### 3. Instalar Dependencias
-```bash
-npm install
-```
+Esto levantará un contenedor de PostgreSQL en el puerto `5434` listo para usar.
 
-### 4. Ejecutar Seed (Datos Iniciales)
-Puebla la base de datos con usuarios por defecto:
+---
+
+## Datos de Prueba (Seed)
+
+Para no iniciar con la base de datos vacía, hemos creado un script que inserta usuarios y roles automáticamente.
+
+Ejecútalo **después** de levantar la base de datos:
+
 ```bash
 npm run seed
 ```
-**Credenciales generadas:**
-- **Admin**: `admin@riwi.local` / `1234`
-- **Gestor**: `gestor@riwi.local` / `1234`
-- **Coder**: Crea uno nuevo en el registro.
 
-### 5. Iniciar Servidor
+**Usuarios Creados por Defecto:**
+
+| Rol | Email | Contraseña | Permisos |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin@riwi.local` | `1234` | Control total del sistema. |
+| **Gestor** | `gestor@riwi.local` | `1234` | Crear y gestionar vacantes. |
+| **Coder** | *(Debes registrarte)* | | Postularse a vacantes. |
+
+---
+
+## Ejecución del Proyecto
+
+### Modo Desarrollo (Recomendado)
+Este modo recarga el servidor automáticamente si haces cambios en el código.
 ```bash
 npm run start:dev
 ```
-La API correrá en `http://localhost:3000`.
 
-## 📚 Documentación (Swagger)
-Accede a la documentación interactiva en:
-[http://localhost:3000/docs](http://localhost:3000/docs)
+### Modo Producción
+```bash
+npm run build
+npm run start:prod
+```
 
-Para autenticarte en Swagger:
-1. Haz login en `/auth/login` y copia el `accessToken`.
-2. Haz click en **Authorize**.
-3. Pega el token en el campo `Bearer`.
-4. Pega la API Key en el campo `x-api-key` (Valor por defecto en guards: `super-secret-api-key`).
+La API estará disponible en: `http://localhost:3000`
 
-## 🖥️ Frontend
-El proyecto incluye un cliente web básico (HTML/JS/CSS) sin frameworks.
-Accede a:
-- [Login / Registro](http://localhost:3000/login.html)
-- [Vacantes](http://localhost:3000/vacancies.html)
-- [Postulaciones](http://localhost:3000/applications.html)
+---
 
-**Características:**
-- Manejo de Token JWT en `localStorage`.
-- Navegación entre páginas.
-- Filtrado de vacantes.
-- Creación de vacantes (Solo Gestor/Admin).
-- Postulación a vacantes (Solo Coder).
+## Uso de la Aplicación (Frontend)
 
-## 🧪 Testing
-Ejecutar pruebas unitarias:
+El proyecto incluye una interfaz web simple para probar el flujo completo.
+
+1.  **Login / Registro**: Ve a `http://localhost:3000/login.html`
+    *   Inicia sesión con las credenciales de Admin/Gestor (ver sección Seed) o regístrate como un nuevo usuario (Coder).
+2.  **Vacantes**: Ve a `http://localhost:3000/vacancies.html`
+    *   Verás el listado de vacantes disponibles.
+    *   Si eres **Coder**, puedes postularte a una vacante.
+    *   Si eres **Gestor/Admin**, verás opciones para cambiar el estado de la vacante.
+3.  **Postulaciones**: Ve a `http://localhost:3000/applications.html`
+    *   (Solo Admin/Gestor) Aquí puedes ver quiénes se han postulado a cada vacante.
+
+---
+
+## Documentación API (Swagger)
+
+Para ver todos los endpoints disponibles, probarlos y ver los esquemas de datos, visita la documentación interactiva:
+
+**[http://localhost:3000/docs](http://localhost:3000/docs)**
+
+**Cómo autenticarse en Swagger:**
+1.  Haz login en el endpoint `/auth/login` y copia el `accessToken` de la respuesta.
+2.  En Swagger, haz clic en el botón **Authorize**.
+3.  Pega el token en el campo `Bearer`.
+4.  En el campo `x-api-key`, pon el valor de tu variable `API_KEY` (por defecto: `super-secret-api-key`).
+
+---
+
+## Pruebas (Testing)
+
+El proyecto cuenta con una suite de pruebas unitarias robusta que cubre Servicios y Controladores.
+
+**Ejecutar todas las pruebas:**
 ```bash
 npm test
 ```
-Ver cobertura:
+
+**Ver reporte de cobertura (Coverage):**
 ```bash
 npm run test:cov
 ```
-
-## 🛠️ Endpoints Principales
-
-### Auth
-- `POST /auth/register`: Registrar Coder.
-- `POST /auth/login`: Obtener Token.
-
-### Vacancies
-- `GET /vacancies`: Listar (filtros: technology, seniority, isActive).
-- `POST /vacancies`: Crear (Admin/Gestor).
-- `GET /vacancies/:id/applications`: Ver postulantes de una vacante.
-
-### Applications
-- `POST /applications/:vacancyId`: Postularse (Coder).
-- `GET /applications`: Listar postulaciones (Admin/Gestor).
-
-## 🐛 Troubleshooting
-- **Error conexión DB**: Verifica que el puerto `5434` no esté ocupado o ajusta `docker-compose.yml` y `.env`.
-- **Error Seed**: Asegúrate de tener `ts-node` y las variables de entorno cargadas.
-- **Path Aliases**: Si tienes errores de `@/`, asegúrate de usar `npm run start:dev` que incluye `tsconfig-paths`.
+*Actualmente la cobertura supera el 54% en Statements.*
 
 ---
-**Autor**: Andres covaleda (Assessment Riwi)
+
+## Estructura del Proyecto
+
+```text
+src/
+├── app.module.ts          # Módulo raíz
+├── main.ts                # Punto de entrada
+├── auth/                  # Autenticación y Guards
+├── users/                 # Gestión de Usuarios
+├── vacancies/             # Gestión de Vacantes
+├── applications/          # Gestión de Postulaciones
+├── common/                # Decoradores, Filtros y Utilidades
+└── seeds/                 # Scripts de población de datos
+public/                    # Archivos estáticos del Frontend
+test/                      # Pruebas Unitarias y E2E
+```
+
+---
+
+## Solución de Problemas
+
+1.  **Error: `connect ECONNREFUSED 127.0.0.1:5434`**
+    *   Significa que la base de datos no está corriendo. Ejecuta `docker compose up -d`.
+
+2.  **Error en Login (401 Unauthorized)**
+    *   Verifica que ya ejecutaste `npm run seed`.
+    *   Asegúrate de que la `API_KEY` en el `.env` coincide con la del frontend (`public/js/utils.js`).
+
+3.  **Error de TypeScript / Path Aliases (`@/...`)**
+    *   Asegúrate de correr el proyecto con `npm run start:dev`. No uses `node dist/main` directamente sin haber compilado antes.
+
+---
+© 2026 Andres Covaleda - Todos los derechos reservados.
