@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Vacantes - Riwi Empleabilidad</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .tag {
+            background: #444;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+
+        .tag.success {
+            background: #2e8b57;
+        }
+
+        .tag.danger {
+            background: #b22222;
+        }
+
+        .vacancy-card {
+            margin-bottom: 15px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="nav">
+            <h1>Vacantes Disponibles</h1>
+            <div style="flex:1"></div>
+            <button id="btnLogout" style="width: auto; background: #b22222;">Cerrar Sesión</button>
+            <a href="/applications.html"><button style="width: auto;">Ver Postulaciones</button></a>
+        </div>
+
+        <div class="grid" style="grid-template-columns: 1fr 300px;">
+            <!-- Left: List -->
+            <div>
+                <section class="card">
+                    <div class="row">
+                        <input id="filterTech" placeholder="Filtrar por Tecnología">
+                        <input id="filterSen" placeholder="Filtrar por Seniority">
+                    </div>
+                    <button id="btnListVacancies">Buscar</button>
+                </section>
+                <div id="vacancies" style="margin-top: 20px;"></div>
+            </div>
+
+            <!-- Right: Create (Gestor only technically, but visible to all in this demo) -->
+            <div>
+                <section class="card">
+                    <h3>Crear Vacante (Gestor/Admin)</h3>
+                    <input id="vTitle" placeholder="Título">
+                    <input id="vCompany" placeholder="Empresa">
+                    <input id="vLocation" placeholder="Ubicación">
+                    <textarea id="vDesc" placeholder="Descripción"></textarea>
+                    <input id="vTech" placeholder="Tecnologías (comma separated)">
+                    <select id="vSeniority">
+                        <option value="Junior">Junior</option>
+                        <option value="Semi-Senior">Semi-Senior</option>
+                        <option value="Senior">Senior</option>
+                    </select>
+                    <input id="vSoft" placeholder="Soft Skills">
+                    <select id="vModality">
+                        <option value="remoto">remoto</option>
+                        <option value="presencial">presencial</option>
+                        <option value="híbrido">híbrido</option>
+                    </select>
+                    <input id="vSalary" placeholder="Rango Salarial">
+                    <input id="vMax" type="number" placeholder="Max Cupos">
+                    <button id="btnCreateVacancy" style="background: #2e8b57;">Publicar Vacante</button>
+                </section>
+            </div>
+        </div>
+    </div>
+    <script src="/js/utils.js"></script>
+    <script src="/js/vacancies.js"></script>
+</body>
+
+</html>

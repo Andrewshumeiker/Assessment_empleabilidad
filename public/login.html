@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Riwi Empleabilidad</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <div class="container" style="max-width: 400px; margin-top: 50px;">
+        <h1>Riwi Login</h1>
+
+        <section class="card">
+            <h2>Configuración API</h2>
+            <input id="baseUrl" placeholder="API URL (http://localhost:3000)">
+            <input id="apiKey" placeholder="x-api-key">
+            <button id="btnSaveConfig" style="background-color: #444;">Guardar Config</button>
+        </section>
+
+        <section class="card" style="margin-top: 20px;">
+            <h2>Iniciar Sesión</h2>
+            <input id="loginEmail" placeholder="Email">
+            <input id="loginPass" type="password" placeholder="Contraseña">
+            <button id="btnLogin">Entrar</button>
+        </section>
+
+        <section class="card" style="margin-top: 20px;">
+            <h2>Registro</h2>
+            <input id="regName" placeholder="Nombre completo">
+            <input id="regEmail" placeholder="Email">
+            <input id="regPass" type="password" placeholder="Contraseña">
+            <button id="btnRegister" style="background-color: #2e8b57;">Registrarse</button>
+        </section>
+    </div>
+    <script src="/js/utils.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+
+</html>
