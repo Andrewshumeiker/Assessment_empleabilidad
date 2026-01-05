@@ -33,6 +33,16 @@ export class UsersService {
     return this.repo.findOne({ where: { email } });
   }
 
+  /**
+   * Finds user by email including password (for login).
+   */
+  findByEmailWithPassword(email: string) {
+    return this.repo.findOne({
+      where: { email },
+      select: ['id', 'name', 'email', 'password', 'role'] // Explicitly select password
+    });
+  }
+
   async findByIdOrFail(id: string) {
     const user = await this.repo.findOne({ where: { id } });
     if (!user) throw new NotFoundException('Usuario no encontrado');

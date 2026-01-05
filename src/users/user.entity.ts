@@ -13,7 +13,7 @@ export class User {
   @Column({ type: 'varchar', length: 160, unique: true })
   email!: string;
 
-  @Column({ type: 'varchar', length: 200 })
+  @Column({ type: 'varchar', length: 200, select: false })
   password!: string;
 
   @Column({ type: 'enum', enum: Role, default: Role.CODER })

@@ -1,4 +1,4 @@
-import { IsEnum, IsInt, IsNotEmpty, IsPositive, IsString, MaxLength } from 'class-validator';
+import { IsDefined, IsEnum, IsInt, IsNotEmpty, IsPositive, IsString, MaxLength } from 'class-validator';
 import { Modality } from '../modality.enum';
 
 export class CreateVacancyDto {
@@ -41,5 +41,6 @@ export class CreateVacancyDto {
 
   @IsInt()
   @IsPositive()
+  @IsDefined()
   maxApplicants!: number;
 }

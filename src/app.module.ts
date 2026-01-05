@@ -8,6 +8,7 @@ import { ApplicationsModule } from './applications/applications.module';
 import { User } from './users/user.entity';
 import { Vacancy } from './vacancies/vacancy.entity';
 import { Application } from './applications/application.entity';
+import { CommonModule } from './common/common.module';
 
 @Module({
   imports: [
@@ -29,7 +30,9 @@ import { Application } from './applications/application.entity';
     UsersModule,
     AuthModule,
     VacanciesModule,
+    VacanciesModule,
     ApplicationsModule,
+    CommonModule,
   ],
 })
-export class AppModule {}
+export class AppModule { }
