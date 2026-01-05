@@ -32,19 +32,19 @@ document.addEventListener('DOMContentLoaded', () => {
             const el = document.createElement('div');
             el.className = 'card vacancy-card';
             el.innerHTML = `
-          <h3>${v.title} <span class="muted" style="font-size: 0.8em; float: right">${v.company} (${v.location})</span></h3>
+          <h3>${v.title} <span class="muted vacancy-company">${v.company} (${v.location})</span></h3>
           <p>${v.description}</p>
           <div class="tags">
             <span class="tag">${v.modality}</span>
             <span class="tag">${v.seniority}</span>
             <span class="tag">Cupo: ${v.maxApplicants}</span>
-            <span class="tag" style="background: #e0f7fa; color: #006064;">$ ${v.salaryRange}</span>
+            <span class="tag tag-salary">$ ${v.salaryRange}</span>
             ${v.isActive ? '<span class="tag success">Activa</span>' : '<span class="tag danger">Inactiva</span>'}
           </div>
-          <div class="actions" style="margin-top: 10px;">
+          <div class="actions vacancy-actions">
              <!-- <a href="/vacancies-details.html?id=${v.id}">Ver detalles</a> -->
              <button onclick="applyToVacancy('${v.id}')">Postularme</button>
-             <button onclick="viewApplications('${v.id}')" style="background:#444">Ver Postulaciones (Gestor)</button>
+             <button onclick="viewApplications('${v.id}')" class="btn-secondary">Ver Postulaciones (Gestor)</button>
           </div>
         `;
             vacanciesContainer.appendChild(el);

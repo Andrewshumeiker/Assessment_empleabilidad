@@ -44,7 +44,9 @@ label {
   opacity: 0.85;
 }
 
-input, select, textarea {
+input,
+select,
+textarea {
   width: 100%;
   box-sizing: border-box;
   background: rgba(255, 255, 255, 0.06);
@@ -55,7 +57,10 @@ input, select, textarea {
   outline: none;
 }
 
-textarea { min-height: 90px; resize: vertical; }
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
 
 button {
   margin-top: 10px;
@@ -69,7 +74,9 @@ button {
   font-weight: 600;
 }
 
-button:hover { filter: brightness(1.05); }
+button:hover {
+  filter: brightness(1.05);
+}
 
 .row {
   display: grid;
@@ -84,10 +91,10 @@ button:hover { filter: brightness(1.05); }
 }
 
 .vacancy {
-  border: 1px solid rgba(255,255,255,0.12);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 10px;
   padding: 10px;
-  background: rgba(0,0,0,0.15);
+  background: rgba(0, 0, 0, 0.15);
 }
 
 pre {
@@ -97,7 +104,116 @@ pre {
 }
 
 code {
-  background: rgba(255,255,255,0.08);
+  background: rgba(255, 255, 255, 0.08);
   padding: 2px 6px;
   border-radius: 8px;
+}
+
+/* Extracted from applications.html */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #444;
+}
+
+th {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-auto {
+  width: auto;
+}
+
+.btn-danger {
+  background: #b22222;
+}
+
+.pagination {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.page-input {
+  width: 50px;
+  text-align: center;
+}
+
+/* Extracted from vacancies.html */
+.tag {
+  background: #444;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  margin-right: 5px;
+}
+
+.tag.success {
+  background: #2e8b57;
+}
+
+.tag.danger {
+  background: #b22222;
+}
+
+.vacancy-card {
+  margin-bottom: 15px;
+}
+
+.nav {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.layout-grid {
+  grid-template-columns: 1fr 300px;
+}
+
+/* Extracted from login.html */
+.container-login {
+  max-width: 400px;
+  margin-top: 50px;
+}
+
+.btn-secondary {
+  background-color: #444;
+}
+
+.btn-success {
+  background-color: #2e8b57;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+/* For JS-injected content in vacancies.js */
+.vacancy-company {
+  font-size: 0.8em;
+  float: right;
+}
+
+.tag-salary {
+  background: #e0f7fa;
+  color: #006064;
+}
+
+.vacancy-actions {
+  margin-top: 10px;
 }

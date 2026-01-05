@@ -8,29 +8,29 @@
 </head>
 
 <body>
-    <div class="container" style="max-width: 400px; margin-top: 50px;">
+    <div class="container container-login">
         <h1>Riwi Login</h1>
 
         <section class="card">
             <h2>Configuración API</h2>
             <input id="baseUrl" placeholder="API URL (http://localhost:3000)">
             <input id="apiKey" placeholder="x-api-key">
-            <button id="btnSaveConfig" style="background-color: #444;">Guardar Config</button>
+            <button id="btnSaveConfig" class="btn-secondary">Guardar Config</button>
         </section>
 
-        <section class="card" style="margin-top: 20px;">
+        <section class="card mt-20">
             <h2>Iniciar Sesión</h2>
             <input id="loginEmail" placeholder="Email">
             <input id="loginPass" type="password" placeholder="Contraseña">
             <button id="btnLogin">Entrar</button>
         </section>
 
-        <section class="card" style="margin-top: 20px;">
+        <section class="card mt-20">
             <h2>Registro</h2>
             <input id="regName" placeholder="Nombre completo">
             <input id="regEmail" placeholder="Email">
             <input id="regPass" type="password" placeholder="Contraseña">
-            <button id="btnRegister" style="background-color: #2e8b57;">Registrarse</button>
+            <button id="btnRegister" class="btn-success">Registrarse</button>
         </section>
     </div>
     <script src="/js/utils.js"></script>
